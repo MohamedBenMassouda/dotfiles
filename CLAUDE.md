@@ -205,7 +205,9 @@ no copied artwork or film dialogue.
 (without them Hyprland crashes on resume), `sudo cp system/udev/*.rules /etc/udev/rules.d/`,
 `127.0.1.1 archlinux` in `/etc/hosts`, then `sudo bash system/finish-setup.sh` (idempotent):
 game mode's CPU cap (`tmpfiles.d/`), package cache trim, waybar removal, zram at RAM/2 zstd
-(`zram-generator.conf`; not more: model weights barely compress), weekly SMART check
+(`zram-generator.conf`; not more: model weights barely compress) plus an 8 GB swap file at
+pri=10 after zram (btrfs subvolume `@swap` on `/swap`, outside Timeshift; fstab backed up to
+`/etc/fstab.before-swap`), weekly SMART check
 (`system/disk-health/` → `/var/lib/disk-health/status`, flyout at login via `DiskHealth.sh`),
 fwupd + `fwupdmgr get-updates`, systemd-oomd (`system/oomd/`: closes the app using the most
 memory under pressure, `OomWatch.sh` names it in a flyout). Pressure only, no `ManagedOOMSwap`:

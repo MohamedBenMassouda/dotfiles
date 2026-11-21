@@ -12,6 +12,10 @@
 #    of the whole desktop freezing; hypr/scripts/OomWatch.sh says which app it closed.
 # 8. Camera switch rule (udev/60-camera-switch.rules) for hypr/scripts/Camera.sh.
 # 9. Compressed swap (zram) at half the RAM instead of 4 GB (zram-generator.conf).
+# 10. An 8 GB swap file on the system SSD, used only after zram is full (lower priority):
+#     AI model weights barely compress, so when Forge or a training run outgrows RAM they
+#     spill here (slower) instead of the job being killed. It lives in its own btrfs
+#     subvolume @swap at /swap, so Timeshift snapshots never include it.
 set -euo pipefail
 [[ $EUID -eq 0 ]] || { echo "Run with sudo: sudo bash $0"; exit 1; }
 here=$(dirname "$(readlink -f "$0")")
@@ -70,6 +74,30 @@ install -m 644 "$here/zram-generator.conf" /etc/systemd/zram-generator.conf
 systemctl daemon-reload
 # re-creates the swap at the new size (what's swapped out now moves back into RAM first)
 systemctl restart systemd-zram-setup@zram0.service
+swapon --show
+
+step "10. Swap file after zram"
+if ! swapon --show=NAME --noheadings | grep -qx /swap/swapfile; then
+  root_dev=$(findmnt -no SOURCE / | sed 's/\[.*//')
+  root_uuid=$(findmnt -no UUID /)
+  if ! mountpoint -q /swap; then
+    top=$(mktemp -d)
+    mount -o subvolid=5 "$root_dev" "$top"        # the btrfs top level, where @, @home… live
+    [[ -d $top/@swap ]] || btrfs subvolume create "$top/@swap"
+    umount "$top"
+    rmdir "$top"
+    mkdir -p /swap
+    if ! grep -q '[[:space:]]/swap[[:space:]]' /etc/fstab; then
+      cp /etc/fstab /etc/fstab.before-swap
+      printf 'UUID=%s\t/swap\tbtrfs\tsubvol=/@swap,noatime\t0 0\n' "$root_uuid" >> /etc/fstab
+    fi
+    systemctl daemon-reload
+    mount /swap
+  fi
+  [[ -f /swap/swapfile ]] || btrfs filesystem mkswapfile --size 8g --uuid clear /swap/swapfile
+  grep -q '^/swap/swapfile' /etc/fstab || printf '/swap/swapfile\tnone\tswap\tdefaults,pri=10\t0 0\n' >> /etc/fstab
+  swapon -p 10 /swap/swapfile
+fi
 swapon --show
 
 echo
