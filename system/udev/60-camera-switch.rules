@@ -1,0 +1,4 @@
+# Lets the wheel group switch the built-in webcam on and off without sudo
+# (hypr/scripts/Camera.sh writes 0/1 to its USB "authorized" file; the quick settings
+# Camera tile and the login restore use it). Install: system/finish-setup.sh
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="04ca", ATTR{idProduct}=="707f", RUN+="/usr/bin/chgrp wheel /sys%p/authorized", RUN+="/usr/bin/chmod g+w /sys%p/authorized"

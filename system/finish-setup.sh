@@ -10,6 +10,7 @@
 # 6. Firmware: install fwupd and list available updates (installs nothing by itself).
 # 7. systemd-oomd (oomd/): when RAM runs out, close the app using the most memory instead
 #    of the whole desktop freezing; hypr/scripts/OomWatch.sh says which app it closed.
+# 8. Camera switch rule (udev/60-camera-switch.rules) for hypr/scripts/Camera.sh.
 set -euo pipefail
 [[ $EUID -eq 0 ]] || { echo "Run with sudo: sudo bash $0"; exit 1; }
 here=$(dirname "$(readlink -f "$0")")
@@ -55,6 +56,12 @@ install -D -m 644 "$here/oomd/oomd.conf" /etc/systemd/oomd.conf.d/10-desktop.con
 systemctl daemon-reload
 systemctl enable --now systemd-oomd.service
 oomctl | head -20
+
+step "8. Camera switch"
+install -m 644 "$here/udev/60-camera-switch.rules" /etc/udev/rules.d/
+udevadm control --reload
+udevadm trigger --action=add --subsystem-match=usb --attr-match=idVendor=04ca --attr-match=idProduct=707f
+ls -l /sys/bus/usb/devices/*/authorized 2>/dev/null | grep wheel || echo "(camera not found)"
 
 echo
 echo "Done. (System snapshots are Timeshift's: timeshift-autosnap before every update, listed in GRUB.)"
