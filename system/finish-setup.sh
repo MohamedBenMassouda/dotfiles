@@ -11,6 +11,7 @@
 # 7. systemd-oomd (oomd/): when RAM runs out, close the app using the most memory instead
 #    of the whole desktop freezing; hypr/scripts/OomWatch.sh says which app it closed.
 # 8. Camera switch rule (udev/60-camera-switch.rules) for hypr/scripts/Camera.sh.
+# 9. Compressed swap (zram) at half the RAM instead of 4 GB (zram-generator.conf).
 set -euo pipefail
 [[ $EUID -eq 0 ]] || { echo "Run with sudo: sudo bash $0"; exit 1; }
 here=$(dirname "$(readlink -f "$0")")
@@ -63,6 +64,13 @@ udevadm control --reload
 udevadm trigger --action=add --subsystem-match=usb --attr-match=idVendor=04ca --attr-match=idProduct=707f
 udevadm settle
 ls -l /sys/bus/usb/devices/*/authorized 2>/dev/null | grep wheel || echo "(camera not found)"
+
+step "9. Compressed swap (zram)"
+install -m 644 "$here/zram-generator.conf" /etc/systemd/zram-generator.conf
+systemctl daemon-reload
+# re-creates the swap at the new size (what's swapped out now moves back into RAM first)
+systemctl restart systemd-zram-setup@zram0.service
+swapon --show
 
 echo
 echo "Done. (System snapshots are Timeshift's: timeshift-autosnap before every update, listed in GRUB.)"
