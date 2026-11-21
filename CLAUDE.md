@@ -155,6 +155,9 @@ no copied artwork or film dialogue.
   and KDE Connect files older than 3 days go to the trash (`gio trash`, recoverable), and
   pictures copied more than 3 days ago leave the cliphist history (it has no dates: first-seen
   day per entry id in `~/.local/state/tidy-clip-images`; text entries untouched).
+- `Camera.sh on|off|toggle|restore`: webcam (04ca:707f) off for every app by USB deauthorize
+  (`authorized` 0/1, writable by wheel via `system/udev/60-camera-switch.rules`); state in
+  `~/.local/state/camera`, quick settings Camera tile, `restore` at login.
 - `PlayerVolume.sh` (login): saves Spotifast's MPRIS volume (`~/.local/state/spotifast-volume`)
   and restores it when Spotifast starts at 100% (its Soloist player always does).
 - `Controllers.sh watch`, `Runaway.sh`, `Usb.sh watch`, `Lid.sh`, `CmdDone.sh` (zsh hook for
