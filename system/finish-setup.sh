@@ -61,6 +61,7 @@ step "8. Camera switch"
 install -m 644 "$here/udev/60-camera-switch.rules" /etc/udev/rules.d/
 udevadm control --reload
 udevadm trigger --action=add --subsystem-match=usb --attr-match=idVendor=04ca --attr-match=idProduct=707f
+udevadm settle
 ls -l /sys/bus/usb/devices/*/authorized 2>/dev/null | grep wheel || echo "(camera not found)"
 
 echo
