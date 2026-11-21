@@ -4,7 +4,7 @@
 
 # Variables
 rofi_theme="$HOME/.config/rofi/config-clipboard.rasi"
-msg='ALT P = view image   CTRL DEL = delete entry   ALT DEL = wipe all'
+msg='ALT P = view image   CTRL DEL = delete entry   ALT DEL = wipe all / undo wipe'
 # Actions:
 # CTRL Del to delete an entry
 # ALT Del to wipe clipboard contents
@@ -68,7 +68,26 @@ while true; do
             cliphist delete <<<"$result"
             ;;
         11)
-            cliphist wipe
+            # Alt+Del wiped everything at once, and a wipe can't be undone: ask first, and
+            # keep a copy of the history just before (restore: Alt+Del, then "Undo last wipe")
+            count=$(cliphist list | wc -l)
+            backup="$HOME/.cache/cliphist/db.before-wipe"
+            answer=$(printf 'No, keep it\nYes, wipe all %s entries\nUndo last wipe\n' "$count" |
+              rofi -dmenu -i -p "Wipe clipboard history?" -no-custom) || continue
+            case $answer in
+                Yes*)
+                    cp -f "$HOME/.cache/cliphist/db" "$backup" 2>/dev/null
+                    cliphist wipe
+                    ;;
+                Undo*)
+                    if [[ -f $backup ]]; then
+                        cp -f "$backup" "$HOME/.cache/cliphist/db"
+                        notify-send -u low "Clipboard history" "Restored from before the last wipe"
+                    else
+                        notify-send -u low "Clipboard history" "There's no wipe to undo"
+                    fi
+                    ;;
+            esac
             ;;
         12)
             # Alt+P: open an image entry full-size in the default image viewer
