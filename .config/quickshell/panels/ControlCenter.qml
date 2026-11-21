@@ -144,6 +144,14 @@ SidePanel {
         onFileChanged: reload()
     }
 
+    // camera switch state: "off" while hypr/scripts/Camera.sh has it unplugged for every app
+    FileView {
+        id: cameraState
+        path: Quickshell.env("HOME") + "/.local/state/camera"
+        watchChanges: true
+        onFileChanged: reload()
+    }
+
     // ---- header ----
     Heading {
         text: "Quick settings"
@@ -402,6 +410,16 @@ SidePanel {
             on: nightState.text().trim() === "on"
             tint: Theme.brightness
             onClicked: cc.run([cc.scripts + "/Hyprsunset.sh", "toggle"])
+        }
+
+        // camera: off unplugs it in software, so no app can use it (hypr/scripts/Camera.sh)
+        Tile {
+            glyph: on ? 0xF0100 : 0xF05DF
+            label: "Camera"
+            detail: on ? "On" : "Off for every app"
+            on: cameraState.text().trim() !== "off"
+            tint: Theme.mic
+            onClicked: cc.run([cc.scripts + "/Camera.sh", "toggle"])
         }
 
         Tile {

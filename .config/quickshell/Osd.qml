@@ -61,6 +61,7 @@ Scope {
     // icon + colour per toast kind; unknown kinds get a bell
     readonly property var kinds: ({
         "mic-off": [0xF036D, Theme.urgent],
+        "camera": [0xF0100, Theme.mic],                     // hypr/scripts/Camera.sh
         "mic-on": [0xF036C, Theme.mic],
         "caps-on": [0xF030E, Theme.accent],
         "caps-off": [0xF030E, Theme.dim],
