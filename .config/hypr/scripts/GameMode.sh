@@ -21,7 +21,11 @@ if [ "$mode" = on ] ; then
         decoration = { shadow = { enabled = false }, blur = { enabled = false }, rounding = 0 },
         general    = { gaps_in = 0, gaps_out = 0, border_size = 1 },
       })
-      hl.window_rule({ match = { class = ".*" }, opacity = "1 override 1 override 1 override" })'
+      hl.window_rule({ match = { class = ".*" }, opacity = "1 override 1 override 1 override" })
+      -- fullscreen games skip the compositor vsync (like Windows): more fps, less
+      -- input lag; the game'"'"'s own VSync setting still applies. Off again with reload.
+      hl.config({ general = { allow_tearing = true } })
+      hl.window_rule({ match = { class = "(?i)^(steam_app_.*|.*\\.exe|eden)$" }, immediate = true })'
     awww kill 
     "$SCRIPTSDIR/Pack.sh" pause      # theme pack off while gaming
     qs ipc call osd toast game "Game mode" "On" >/dev/null 2>&1 || notify-send -e -u low -i "$notif" " Gamemode:" " enabled"
