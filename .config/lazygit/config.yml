@@ -1,0 +1,24 @@
+gui:
+  nerdFontsVersion: "3"        # file/branch icons (JetBrains Mono Nerd Font)
+  showRandomTip: false
+  showBottomLine: false
+  border: rounded
+  theme:                       # Catppuccin Mocha, like delta/fzf/tmux
+    activeBorderColor: ["#89b4fa", bold]
+    inactiveBorderColor: ["#a6adc8"]
+    searchingActiveBorderColor: ["#f9e2af", bold]
+    optionsTextColor: ["#89b4fa"]
+    selectedLineBgColor: ["#313244"]
+    inactiveViewSelectedLineBgColor: ["#181825"]
+    cherryPickedCommitFgColor: ["#89b4fa"]
+    cherryPickedCommitBgColor: ["#45475a"]
+    markedBaseCommitFgColor: ["#89b4fa"]
+    markedBaseCommitBgColor: ["#f9e2af"]
+    unstagedChangesColor: ["#f38ba8"]
+    defaultFgColor: ["#cdd6f4"]
+  authorColors:
+    "*": "#b4befe"
+git:
+  diffRenderers:
+    - type: stdinFilter
+      command: delta --paging=never --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
