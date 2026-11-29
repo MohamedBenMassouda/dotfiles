@@ -2,11 +2,11 @@
 local rule = hl.window_rule
 local half = { "monitor_w*0.7", "monitor_h*0.6" }
 
--- Spotify on workspace 3
-rule({ match = { class = "^([Ss]potify)$" }, workspace = "3 silent" })
+-- Spotify / Spotifast on workspace 3
+rule({ match = { class = "^([Ss]potify|spotifast)$" }, workspace = "3 silent" })
 -- opaque, no blur: Spotify redraws all the time, and blurring behind it every frame
 -- kept the GPU busy and the whole desktop laggy
-rule({ match = { class = "^([Ss]potify)$" }, no_blur = true, opacity = "1.0 override 1.0 override" })
+rule({ match = { class = "^([Ss]potify|spotifast)$" }, no_blur = true, opacity = "1.0 override 1.0 override" })
 
 ----------------------------------------------------------------------
 -- Tags: { match, tag }
