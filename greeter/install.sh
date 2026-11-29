@@ -43,6 +43,18 @@ session    include      system-local-login
 -session   optional     pam_gnome_keyring.so    auto_start
 PAM
 
+echo "==> /etc/pam.d/greetd-greeter: the login screen's own user has no keyring (silences gkr-pam errors)"
+cat > /etc/pam.d/greetd-greeter <<PAM
+#%PAM-1.0
+# greetd greeter session (greeter/install.sh): the login screen user. No keyring: it has none.
+auth       required     pam_securetty.so
+auth       requisite    pam_nologin.so
+auth       include      system-local-login
+account    include      system-local-login
+password   include      system-local-login
+session    include      system-local-login
+PAM
+
 echo "==> keep the login screen in sync (monitors, colours, wallpaper)"
 # watch the real files behind the dotfiles links
 watch=(
