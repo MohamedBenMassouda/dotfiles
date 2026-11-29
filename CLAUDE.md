@@ -125,8 +125,11 @@ no copied artwork or film dialogue.
   Hyprland it gets killed with it → black screen). Used by keybinds, power menu, updates.
 - `ArchUpdate.py`: Arch news first, `yay -Syu`, then a flyout (restart button for kernel/driver).
 - `GameLauncher.py` (SUPER+CTRL+G) + `GameRun.sh`: Steam, Steam shortcuts, Windows games in
-  `/mnt/Data/Games` via umu-run (prefix per game in `/mnt/Data/Games/.umu/<slug>`; saves of
+  `/mnt/Data/Games` via umu-run (prefix per game in `~/.local/share/game-prefixes/<slug>`, on the Linux SSD: Wine prefixes are thousands of small files, slow on NTFS; saves of
   prefixes and `~/.wine` link to the Windows user folders on `/mnt/Windows`, fstab), Switch games in the Eden Flatpak.
+  Flatpak games (Eden) get MangoHud through `--env` and the VulkanLayer.MangoHud extension.
+  Game mode (`GameMode.sh on`) also turns on tearing (`allow_tearing` + `immediate` for
+  `steam_app_*`, `*.exe`, `eden`): fullscreen games skip the compositor's vsync.
   Per-game options (gamescope, MangoHud, launch args like `-dx11`) live in
   `~/.local/state/game-launcher.json` (`options`), never in code (the repo is public): Enter plays
   with them, Alt+Enter / Shift+Enter flip gamescope / MangoHud and remember, Ctrl+O edits.
@@ -209,7 +212,7 @@ game mode's CPU cap (`tmpfiles.d/`), package cache trim, waybar removal, zram at
 pri=10 after zram (btrfs subvolume `@swap` on `/swap`, outside Timeshift; fstab backed up to
 `/etc/fstab.before-swap`), weekly SMART check
 (`system/disk-health/` → `/var/lib/disk-health/status`, flyout at login via `DiskHealth.sh`),
-fwupd + `fwupdmgr get-updates`, systemd-oomd (`system/oomd/`: closes the app using the most
+fwupd + `fwupdmgr get-updates`, gaming/upkeep (`sysctl.d/`: split lock off + CachyOS-style VM settings; `scx_lavd` scheduler; gamemode group; earlyoom; fstrim and reflector timers; Bluetooth Fast Pair off), systemd-oomd (`system/oomd/`: closes the app using the most
 memory under pressure, `OomWatch.sh` names it in a flyout). Pressure only, no `ManagedOOMSwap`:
 the swap trigger ignores user units' `ManagedOOMPreference` and once killed the whole session.
 The compositor (`wayland-wm@.service.d`: omit), the bar (`quickshell.service.d`: avoid) and
