@@ -9,5 +9,5 @@ hl.config({
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
 -- Flat accel for gaming mice
-hl.device({ name = "pixart-gaming-mouse", accel_profile = "flat" })
-hl.device({ name = "compx-2.4g-wireless-receiver-mouse", accel_profile = "flat" })
+hl.device({ name = "pixart-gaming-mouse", accel_profile = "flat", sensitivity = 0.4 })
+hl.device({ name = "compx-2.4g-wireless-receiver-mouse", accel_profile = "flat", sensitivity = 0.4 })
