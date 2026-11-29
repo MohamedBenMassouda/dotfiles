@@ -16,6 +16,10 @@
 #     AI model weights barely compress, so when Forge or a training run outgrows RAM they
 #     spill here (slower) instead of the job being killed. It lives in its own btrfs
 #     subvolume @swap at /swap, so Timeshift snapshots never include it.
+# 11. Gaming and upkeep: kernel/memory settings (sysctl.d/), the sched_ext gaming scheduler
+#     (scx_lavd: steadier frame times), you in the gamemode group (CPU boost while playing),
+#     earlyoom, weekly SSD trim, weekly mirror refresh (reflector/), Bluetooth without
+#     Fast Pair (bluetooth/).
 set -euo pipefail
 [[ $EUID -eq 0 ]] || { echo "Run with sudo: sudo bash $0"; exit 1; }
 here=$(dirname "$(readlink -f "$0")")
@@ -99,6 +103,18 @@ if ! swapon --show=NAME --noheadings | grep -qx /swap/swapfile; then
   swapon -p 10 /swap/swapfile
 fi
 swapon --show
+
+step "11. Gaming and upkeep"
+pacman -S --needed --noconfirm scx-scheds earlyoom reflector gamemode
+install -m 644 "$here"/sysctl.d/*.conf /etc/sysctl.d/
+sysctl -q --system
+sed -i 's/^SCX_SCHEDULER=.*/SCX_SCHEDULER=scx_lavd/' /etc/default/scx
+systemctl enable --now scx.service
+usermod -aG gamemode "${SUDO_USER:-$(logname)}"     # takes effect at the next login
+install -m 644 "$here/reflector/reflector.conf" /etc/xdg/reflector/reflector.conf
+install -D -m 644 "$here/bluetooth/no-fastpair.conf" /etc/systemd/system/bluetooth.service.d/no-fastpair.conf
+systemctl daemon-reload                             # Bluetooth picks it up at the next boot
+systemctl enable --now fstrim.timer reflector.timer earlyoom.service
 
 echo
 echo "Done. (System snapshots are Timeshift's: timeshift-autosnap before every update, listed in GRUB.)"
