@@ -5,7 +5,7 @@ Lists, sorted by name:
   - installed Steam games (every Steam library)    -> launched through Steam
   - non-Steam games added to Steam                 -> launched through Steam (keeps their Proton prefix)
   - Windows games in /mnt/Data/Games                -> launched with Proton via umu-run,
-                                                      one prefix per game in /mnt/Data/Games/.umu/
+                                                      one prefix per game in ~/.local/share/game-prefixes/
 
 Recently played games come first, then A-Z; each row shows playtime and when
 it was last played (~/.local/state/game-launcher.json). Enter plays (Windows
@@ -34,7 +34,7 @@ import sys
 HOME = os.path.expanduser("~")
 STEAM = f"{HOME}/.local/share/Steam"
 GAMES_DIR = "/mnt/Data/Games"
-PREFIXES = f"{GAMES_DIR}/.umu"
+PREFIXES = f"{HOME}/.local/share/game-prefixes"   # Linux drive: Wine prefixes are thousands of tiny files and links, slow on NTFS
 SKIP_DIRS = {"GameSaves"}
 STATE = f"{HOME}/.local/state/game-launcher.json"
 ICONS = f"{HOME}/.cache/game-launcher/icons"
