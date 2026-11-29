@@ -35,6 +35,11 @@ if [[ ! -e ${XDG_RUNTIME_DIR:-/tmp}/desktop-pack-paused ]]; then
 fi
 
 cmd=(mangohud gamemoderun "$@")
+# Flatpak games (Eden): the host mangohud can't reach into the sandbox; the
+# VulkanLayer.MangoHud extension does, turned on and configured through --env
+if [[ $1 == flatpak && $2 == run ]]; then
+  cmd=(gamemoderun flatpak run --env=MANGOHUD=1 "--env=MANGOHUD_CONFIG=$MANGOHUD_CONFIG" "${@:3}")
+fi
 if $scope; then
   read -r w h r < <(hyprctl monitors -j | jq -r '.[] | select(.focused) | "\(.width) \(.height) \(.refreshRate | floor)"')
   cmd=(gamescope -W "${w:-1920}" -H "${h:-1080}" -r "${r:-60}" -f --force-grab-cursor -- "${cmd[@]}")
