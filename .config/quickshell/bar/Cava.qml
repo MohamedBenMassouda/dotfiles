@@ -7,7 +7,7 @@ import qs
 
 // Audio visualiser (cava). Only runs while something is playing, so it costs
 // nothing when idle, and stops while this screen shows a fullscreen window (a game or
-// video): its 30 redraws a second kept the compositor busy behind it.
+// video): its redraws (cava.conf framerate) kept the compositor busy behind it.
 Label {
     id: root
 
