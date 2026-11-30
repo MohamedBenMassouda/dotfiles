@@ -126,7 +126,6 @@ mangohud
 nvtop               # GPU / video memory per process
 protonplus          # GE-Proton for Steam and umu (chaotic-aur)
 game-devices-udev   # controller rules (8BitDo…) (chaotic-aur)
-sunshine-bin        # stream games to phone/TV with Moonlight (AUR)
 
 [flatpak]
 # Flathub apps listed in flatpaks.txt
