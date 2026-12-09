@@ -59,3 +59,6 @@ bind("SUPER + ALT + X", "Stop media", exec(s .. "/MediaCtrl.sh --stop"))
 bind("SUPER + ALT + Space", "Play/pause", exec(s .. "/MediaCtrl.sh --pause"))
 bind("SUPER + ALT + Up", "Volume up", exec(s .. "/Volume.sh --inc"), { repeating = true })
 bind("SUPER + ALT + Down", "Volume down", exec(s .. "/Volume.sh --dec"), { repeating = true })
+-- Laptop screen on/off: it is wired to the Intel chip, so every frame it shows is copied over
+-- from the NVIDIA card. Off = smoother MSI. On again = reload (re-applies monitors.lua)
+bind("SUPER + F7", "Toggle laptop screen", exec([[bash -c 'hyprctl monitors -j | jq -e "any(.name == \"eDP-1\")" >/dev/null && hyprctl eval "hl.monitor({ output = \"eDP-1\", disabled = true })" || hyprctl reload']]))
