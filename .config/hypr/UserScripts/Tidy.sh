@@ -145,7 +145,7 @@ parts=()
 if (( ${#parts[@]} )); then
   summary=$(IFS=';'; echo "${parts[*]}" | sed 's/;/ · /g')
   echo "$summary"
-  qs ipc call osd toast done "Tidied up" "$summary" >/dev/null 2>&1 || notify-send "Tidied up" "$summary"
+  qs ipc call osd toast done "Tidied up" "$summary" >/dev/null 2>&1 || notify-send "Tidied up" "$summary" 2>/dev/null || true  # no notifier yet right after login
 elif ! $quiet; then
   echo "Nothing to tidy"
   qs ipc call osd toast done "Nothing to tidy" "Everything is already in its place" >/dev/null 2>&1
