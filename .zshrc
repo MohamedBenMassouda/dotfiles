@@ -220,3 +220,6 @@ fi
 
 # machine-only settings and secrets (API keys…): not in the dotfiles repo
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+
+# antigravity cli: auto-accept edits
+alias ag='agy --mode accept-edits'
