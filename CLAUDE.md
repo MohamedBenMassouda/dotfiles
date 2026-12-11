@@ -215,11 +215,11 @@ no copied artwork or film dialogue.
 
 ## System-side setup (done on this machine; repeat on a fresh install)
 
-`sudo greeter/install.sh` (greeter + keyring unlock + sync unit),
-`sudo systemctl enable nvidia-suspend.service nvidia-resume.service nvidia-hibernate.service`
-(without them Hyprland crashes on resume), `sudo cp system/udev/*.rules /etc/udev/rules.d/`,
-`127.0.1.1 archlinux` in `/etc/hosts`,
-`sudo install -m 440 system/sudoers.d/reboot-windows /etc/sudoers.d/`, then `sudo bash system/finish-setup.sh` (idempotent):
+bootstrap.sh does all of it (asks first): `greeter/install.sh` (greeter + keyring unlock + sync
+unit) and `sudo bash system/finish-setup.sh` (idempotent; NVIDIA and dual-boot steps detect
+the hardware themselves): NVIDIA suspend services (without them Hyprland crashes on resume)
++ `modprobe.d/nvidia-perf.conf` (initramfs rebuild), both udev rules, `127.0.1.1 <hostname>`
+in `/etc/hosts`, `sudoers.d/reboot-windows` when Windows is in the boot menu,
 game mode's CPU cap (`tmpfiles.d/`), package cache trim, waybar removal, zram at RAM/2 zstd
 (`zram-generator.conf`; not more: model weights barely compress) plus an 8 GB swap file at
 pri=10 after zram (btrfs subvolume `@swap` on `/swap`, outside Timeshift; fstab backed up to

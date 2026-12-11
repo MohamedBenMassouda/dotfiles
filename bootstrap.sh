@@ -62,7 +62,19 @@ else
 fi
 ask nvim y "Neovim and its config?"
 ask dev y "Dev tools: Docker and lazygit (dev menu)?"
-ask games y "Games: umu-launcher for Windows games?"
+ask games y "Games: Steam, umu-launcher for Windows games, gamescope?"
+ask media y "Music players for the bar (Spotifast, spotify-player)?"
+if grep -qs 0x10de /sys/bus/pci/devices/*/vendor; then
+  ask nvidia y "NVIDIA card found. Install the NVIDIA driver?"
+else
+  want[nvidia]=0
+fi
+# Windows' boot files on the EFI partition = dual boot
+if ls -d /boot/EFI/Microsoft /efi/EFI/Microsoft /boot/efi/EFI/Microsoft >/dev/null 2>&1; then
+  ask dualboot y "Windows found. Add \"Restart into Windows\" (CTRL+ALT+Insert, power menu)?"
+else
+  want[dualboot]=0
+fi
 
 flatpaks=$(grep -vE '^\s*(#|$)' flatpaks.txt | tr '\n' ' ')
 ask flatpak y "Flathub apps ($flatpaks)?"
@@ -89,6 +101,7 @@ if [[ $(findmnt -no FSTYPE /) == btrfs && -d /boot/grub ]]; then
 else
   want[snapshots]=0
 fi
+ask system y "System setup (zram, swap file, gaming scheduler and tweaks, disk health, out-of-memory protection; system/finish-setup.sh)?"
 if [[ $(getent passwd "$USER" | cut -d: -f7) != */zsh ]]; then
   ask zsh y "Make zsh your login shell?"
 else
@@ -161,6 +174,11 @@ fi
 if on snapshots; then
   step "Snapshots"
   "$dots/.config/hypr/scripts/SetupSystem.sh"
+fi
+
+if on system; then
+  step "System setup"
+  sudo bash "$dots/system/finish-setup.sh"
 fi
 
 if on zsh; then
