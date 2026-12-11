@@ -28,10 +28,16 @@ Singleton {
     readonly property string stateFile: Quickshell.env("HOME") + "/.local/state/desktop-pack"
     property string name: "spiderman"
     property var info: null                 // pack.json of the chosen pack
+    // pack whose pack.json is in `info`: right after a switch `name` (and `dir`)
+    // already point at the new pack while `info` is still the old one, so the
+    // pack counts as off until they match (no looking for old files in the new
+    // folder). flag() and url() compare them directly: bindings that call them
+    // can re-run before `on` has caught up with the switch.
+    property string infoName: ""
     property var available: []              // pack folder names
     readonly property string pauseFile: Quickshell.env("XDG_RUNTIME_DIR") + "/desktop-pack-paused"
     property bool paused: false
-    readonly property bool on: name !== "none" && info !== null && !paused
+    readonly property bool on: name !== "none" && info !== null && infoName === name && !paused
     readonly property string dir: Quickshell.shellPath("packs/" + name)
     readonly property string title: on ? (info.title ?? name) : "None"
     readonly property color color: on && info.color ? info.color : Theme.accent
@@ -61,9 +67,9 @@ Singleton {
     }
 
     // a feature switch from pack.json ("corners", "warningTingle", ...)
-    function flag(key) { return on && info[key] === true; }
+    function flag(key) { return on && infoName === name && info[key] === true; }
     // a file from the pack, as a URL for a Loader / Image ("" when off)
-    function url(file) { return on ? "file://" + dir + "/" + file : ""; }
+    function url(file) { return on && infoName === name ? "file://" + dir + "/" + file : ""; }
 
     function set(n) {
         name = n;
@@ -89,6 +95,7 @@ Singleton {
         printErrors: false
         onLoaded: {
             try { root.info = JSON.parse(text()); } catch (e) { root.info = null; }
+            root.infoName = root.name;
         }
         onLoadFailed: root.info = null
         onPathChanged: if (path === "") root.info = null
