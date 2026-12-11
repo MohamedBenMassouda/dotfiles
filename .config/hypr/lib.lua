@@ -20,8 +20,11 @@ function M.read_vars(path)
     return vars
 end
 
--- wallust colors ($color0..15, $background, $foreground)
+-- wallust colors ($color0..15, $background, $foreground). wallust writes
+-- wallust-hyprland.conf on every wallpaper change (not in git); before the first
+-- run (fresh install) the committed default palette is used.
 M.colors = M.read_vars(M.hypr .. "/wallust/wallust-hyprland.conf")
+if next(M.colors) == nil then M.colors = M.read_vars(M.hypr .. "/wallust/wallust-hyprland.default.conf") end
 
 -- User default apps ($term, $files, $edit, $Search_Engine)
 M.defaults = M.read_vars(M.hypr .. "/UserConfigs/01-UserDefaults.conf")
