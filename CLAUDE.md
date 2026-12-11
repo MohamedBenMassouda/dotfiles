@@ -132,8 +132,11 @@ no copied artwork or film dialogue.
   Game mode (`GameMode.sh on`) also turns on tearing (`allow_tearing` + `immediate` for
   `steam_app_*`, `*.exe`, `eden`): fullscreen games skip the compositor's vsync.
   Per-game options (gamescope, MangoHud, launch args like `-dx11`) live in
-  `~/.local/state/game-launcher.json` (`options`), never in code (the repo is public): Enter plays
+  `~/.local/state/game-launcher.json` (`options`; `KEY=VALUE` launch options become environment
+  variables), never in code (the repo is public): Enter plays
   with them, Alt+Enter / Shift+Enter flip gamescope / MangoHud and remember, Ctrl+O edits.
+  Proton: newest `proton-cachyos-*` in `~/.local/share/Steam/compatibilitytools.d` (unpacked from
+  its GitHub release), else umu's default; `PROTONPATH=` in launch options overrides.
   `GAMEID=umu-<Steam app ID>` (protonfixes + Proton's per-app tweaks): app ID from Ctrl+O, else
   a `steam_appid.txt` in the folder (480 = Spacewar placeholder, ignored), else Steam's store
   search by name; cached as `appid` in the state file ("" = none found, `umu-default`).

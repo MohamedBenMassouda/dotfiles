@@ -34,6 +34,9 @@ import sys
 HOME = os.path.expanduser("~")
 STEAM = f"{HOME}/.local/share/Steam"
 GAMES_DIR = "/mnt/Data/Games"
+# Proton builds installed by hand or by ProtonPlus; the newest proton-cachyos is the default
+# (NTSYNC on, NVIDIA fixes, newer DXVK/vkd3d). PROTONPATH=… in a game's launch options wins.
+COMPAT = f"{HOME}/.local/share/Steam/compatibilitytools.d"
 PREFIXES = f"{HOME}/.local/share/game-prefixes"   # Linux drive: Wine prefixes are thousands of tiny files and links, slow on NTFS
 SKIP_DIRS = {"GameSaves"}
 STATE = f"{HOME}/.local/state/game-launcher.json"
@@ -261,6 +264,7 @@ def mark_played(name):
 # per-game options, remembered in the stats file: gamescope (Windows games), the FPS
 # overlay, and extra launch arguments (e.g. -dx11: Unreal games default to DirectX 12,
 # which Proton runs through vkd3d, slow on NVIDIA; DirectX 11 goes through DXVK)
+ENV_ARG = re.compile(r"^[A-Z_][A-Z0-9_]*=")
 DEFAULT_OPTIONS = {"gamescope": True, "hud": False, "args": [], "appid": ""}
 
 
@@ -298,7 +302,7 @@ def options_menu(game):
             o["hud"] = not o["hud"]
         elif pick.startswith("Launch options"):
             typed = subprocess.run(["rofi", "-dmenu", "-p", "Launch options", "-filter", " ".join(o["args"]),
-                                    "-mesg", "e.g. -dx11. Empty: none"],
+                                    "-mesg", "e.g. -dx11, VKD3D_CONFIG=no_descriptor_heap, PROTONPATH=UMU-Latest. Empty: none"],
                                    input="", capture_output=True, text=True)
             if typed.returncode != 0:
                 continue
@@ -540,6 +544,12 @@ def launch(game, gamescope=False, hud=False, args=()):
         prefix = f"{PREFIXES}/{slug}"
         os.makedirs(prefix, exist_ok=True)
         env.update(WINEPREFIX=prefix, GAMEID=umu_game_id(name, exe))
+        cachyos = sorted(d for d in os.listdir(COMPAT) if d.startswith("proton-cachyos-")) if os.path.isdir(COMPAT) else []
+        if cachyos:
+            env["PROTONPATH"] = f"{COMPAT}/{cachyos[-1]}"
+        # launch options like VKD3D_CONFIG=no_descriptor_heap are environment variables, not arguments
+        env.update(a.split("=", 1) for a in args if ENV_ARG.match(a))
+        args = [a for a in args if not ENV_ARG.match(a)]
         cwd = os.path.dirname(exe)
         rom = switch_rom(exe)
         if not (rom and gamescope and eden_installed()):
