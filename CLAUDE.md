@@ -114,9 +114,11 @@ Chosen pack in `~/.local/state/desktop-pack` (`none` = plain; no file = `spiderm
 `hanger`, `crawler`, `suits {name:{title, colors}}`, `greeting`/`terminal` lines with `%u %h`,
 `quips {kind:[lines]}`) and QML drawings: `Mascot.qml` (facing up, `color`), `Corner.qml`
 (`corner` 0-3), `Emblem.qml` (`open`), `Hanger.qml`/`Crawler.qml` (pixel art, `pose`, `attachX`),
+a hanger with `runs: true` (Flash `Runner.qml`, plus `dir`, `trailColor`) runs straight between
+workspaces with a lightning streak instead of swinging on a thread (`bar/Workspaces.qml`),
 plus `sounds/`. Read in QML with `Pack.flag(key)`, `Pack.url(file)`, `Pack.quip(kind)`,
 `Pack.suitColors`; in shell with `Pack.sh [dir|text KEY|quip KIND]`.
-Packs: `spiderman`, `flash` (Barry Allen: bolt mascot, streak corners, ring + bolt lock
+Packs: `spiderman`, `flash` (Barry Allen: pixel runner on the workspaces, bolt mascot, streak corners, ring + bolt lock
 emblem that flickers and dims while checking; suits Season 1/4/5, Classic, Reverse-Flash; colour
 keys R D Y W; synthesized sounds under the same file names). Own sound overrides go in
 `~/.local/share/sounds/desktop/<pack>/`.

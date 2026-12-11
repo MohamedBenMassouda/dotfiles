@@ -7,7 +7,8 @@ import qs
 // Kanji workspace numbers: every workspace that exists on any monitor, plus
 // the active one. Workspaces living on the other monitor are faded. Click to switch, scroll to move through them.
 // The pack's mascot (a spider for Spider-Man) hangs on a thread over the
-// active one and swings across when you switch.
+// active one and swings across when you switch; a runner (the Flash) stands
+// there instead and dashes across, leaving a lightning streak.
 Item {
     id: root
 
@@ -132,10 +133,11 @@ Item {
         }
         if (xs.length < 2 || from === to) return;
         swing.stop();
+        runFrom = xs[0];
         path = xs;
         t = 0;
         swing.to = xs.length - 1;
-        swing.duration = 380 * (xs.length - 1);
+        swing.duration = (runner ? 70 : 380) * (xs.length - 1);
         swing.start();
     }
 
@@ -150,6 +152,10 @@ Item {
     // where the thread is tied (ax, top) and where the spider is (sx, sy)
     readonly property var pose: {
         const n = path.length;
+        if (runner && n >= 2) {     // straight line, no thread
+            const x = path[0] + (path[n - 1] - path[0]) * t / (n - 1);
+            return { ax: x, sx: x, sy: ceiling + restLen, angle: 0 };
+        }
         if (n < 2) {
             const x = restX(activeIndex);
             return { ax: x, sx: x, sy: ceiling + restLen, angle: 0 };
@@ -173,13 +179,44 @@ Item {
         transformOrigin: Item.Top
         rotation: -root.pose.angle * 180 / Math.PI
         color: Qt.alpha(Theme.foreground, 0.6)
-        visible: buttons.count > 0 && Pack.flag("workspaceMascot")
+        visible: buttons.count > 0 && Pack.flag("workspaceMascot") && !root.runner
+    }
+
+    // runner's lightning streak: a zigzag from where he started to where he is,
+    // fading out once he stops
+    property real runFrom: 0
+    readonly property int runDir: path.length >= 2 && path[path.length - 1] < path[0] ? -1 : 1
+    Canvas {
+        id: streak
+        readonly property real x0: Math.min(root.runFrom, root.pose.sx)
+        x: x0 - 2
+        y: root.pose.sy + 4
+        width: Math.abs(root.pose.sx - root.runFrom) + 4
+        height: 7
+        visible: root.runner
+        opacity: swing.running ? 1 : 0
+        Behavior on opacity { NumberAnimation { duration: 350 } }
+        onWidthChanged: requestPaint()
+        onPaint: {
+            const ctx = getContext("2d");
+            ctx.reset();
+            if (!root.runner || width < 6) return;
+            ctx.strokeStyle = hanger.item.trailColor;
+            ctx.lineWidth = 1.5;
+            ctx.lineJoin = "round";
+            ctx.beginPath();
+            ctx.moveTo(2, 3.5);
+            for (let x = 2, i = 0; x < width - 2; x += 5, i++)
+                ctx.lineTo(Math.min(x + 5, width - 2), i % 2 ? 1 : 6);
+            ctx.stroke();
+        }
     }
 
     // the pack's hanger figure (pack.json "hanger", e.g. a pixel Spider-Man with
     // poses), or its mascot. A hanger has `pose` and `attachX` (where the thread
     // ties on); a plain mascot hangs from its top centre.
     readonly property bool hasHanger: Pack.on && !!Pack.info.hanger
+    readonly property bool runner: hasHanger && hanger.item !== null && hanger.item.runs === true
     property bool landing: false
     Timer {
         id: landTimer
@@ -214,6 +251,13 @@ Item {
             property: "pose"
             value: root.path.length >= 2 || flip.running ? "swing" : root.landing ? "land" : "hang"
             when: root.hasHanger && hanger.item !== null
+        }
+        Binding {
+            target: hanger.item
+            property: "dir"
+            value: root.runDir
+            when: root.runner && root.path.length >= 2
+            restoreMode: Binding.RestoreNone     // keep facing the way he ran
         }
     }
 
