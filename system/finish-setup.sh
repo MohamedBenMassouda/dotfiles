@@ -20,6 +20,13 @@
 #     (scx_lavd: steadier frame times), you in the gamemode group (CPU boost while playing),
 #     earlyoom, weekly SSD trim, weekly mirror refresh (reflector/), Bluetooth without
 #     Fast Pair (bluetooth/).
+# 12. NVIDIA (only with an NVIDIA card): suspend/resume services (without them Hyprland
+#     crashes on resume) and the driver options CachyOS ships (modprobe.d/nvidia-perf.conf).
+# 13. Bluetooth USB chip kept powered (udev/50-bluetooth-no-autosuspend.rules): headset
+#     mic calls go silent otherwise. Matches only the Realtek RTL8822CU.
+# 14. 127.0.1.1 <hostname> in /etc/hosts: without it Proton waits ~20 s per game launch.
+# 15. Dual boot (only when Windows is in the boot menu): lets hypr/scripts/Power.sh
+#     restart into Windows without a password (sudoers.d/reboot-windows).
 set -euo pipefail
 [[ $EUID -eq 0 ]] || { echo "Run with sudo: sudo bash $0"; exit 1; }
 here=$(dirname "$(readlink -f "$0")")
@@ -115,6 +122,36 @@ install -m 644 "$here/reflector/reflector.conf" /etc/xdg/reflector/reflector.con
 install -D -m 644 "$here/bluetooth/no-fastpair.conf" /etc/systemd/system/bluetooth.service.d/no-fastpair.conf
 systemctl daemon-reload                             # Bluetooth picks it up at the next boot
 systemctl enable --now fstrim.timer reflector.timer earlyoom.service
+
+step "12. NVIDIA"
+if grep -qs 0x10de /sys/bus/pci/devices/*/vendor; then
+  systemctl enable nvidia-suspend.service nvidia-resume.service nvidia-hibernate.service
+  if ! cmp -s "$here/modprobe.d/nvidia-perf.conf" /etc/modprobe.d/nvidia-perf.conf; then
+    install -m 644 "$here/modprobe.d/nvidia-perf.conf" /etc/modprobe.d/
+    mkinitcpio -P                                   # the driver loads from the initramfs
+    echo "NVIDIA options take effect after a restart."
+  fi
+else
+  echo "no NVIDIA card, skipped"
+fi
+
+step "13. Bluetooth chip power"
+install -m 644 "$here/udev/50-bluetooth-no-autosuspend.rules" /etc/udev/rules.d/
+udevadm control --reload
+
+step "14. Hostname in /etc/hosts"
+host=$(cat /etc/hostname)
+grep -qE "^127\.0\.1\.1[[:space:]]+$host\b" /etc/hosts || printf '127.0.1.1\t%s\n' "$host" >> /etc/hosts
+grep '^127' /etc/hosts
+
+step "15. Restart into Windows"
+pacman -S --needed --noconfirm efibootmgr
+if efibootmgr | grep -q 'Windows Boot Manager'; then
+  visudo -cf "$here/sudoers.d/reboot-windows"
+  install -m 440 "$here/sudoers.d/reboot-windows" /etc/sudoers.d/
+else
+  echo "no Windows in the boot menu, skipped"
+fi
 
 echo
 echo "Done. (System snapshots are Timeshift's: timeshift-autosnap before every update, listed in GRUB.)"
