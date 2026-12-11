@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Desktop sounds:
-#   Sounds.sh --screenshot   (Spider-Man: web-shooter thwip)
+#   Sounds.sh --screenshot   (Spider-Man: web-shooter thwip; Flash: a zap)
 #   Sounds.sh --notify       new notifications (softer thwip)
 #   Sounds.sh --error        warnings in the flyout, errors (spider-sense)
 # Set mute=true to silence them all.
@@ -8,7 +8,7 @@ mute=false
 $mute && exit 0
 
 # Sounds come from the theme pack (quickshell/packs/<name>/sounds). Your own
-# files in ~/.local/share/sounds/desktop/ (same names) win over the pack's;
+# files in ~/.local/share/sounds/desktop/<pack name>/ (same names) win over the pack's;
 # that folder isn't in the dotfiles repo, so sounds you don't own the rights to
 # stay on this machine. No pack ("none"): plain system sounds, silent notifications.
 own="$HOME/.local/share/sounds/desktop"
@@ -24,5 +24,5 @@ if [[ -z $dir ]]; then
   exit 0
 fi
 src="$dir/sounds/$f"
-[[ -f $own/$f ]] && src="$own/$f"
+[[ -f $own/${dir##*/}/$f ]] && src="$own/${dir##*/}/$f"
 [[ -f $src ]] && exec pw-play --volume "$vol" "$src"
