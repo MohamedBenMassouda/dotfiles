@@ -10,7 +10,7 @@ shell (bar, flyouts, notifications, panels, lock, overview, desktop mascot) is Q
   (`feat(bar): …`, `fix(greeter): …`, `perf(packs): …`). Authored as the user. **Never add a
   Co-Authored-By or any Claude/AI attribution.** Commit as you go; **push only when asked.**
 - **The repo is public:** never commit secrets, and never commit media the user doesn't own
-  (e.g. ripped game/movie sounds go in `~/.local/share/sounds/desktop/`, outside the repo).
+  (e.g. ripped game/movie sounds go in `~/.local/share/sounds/desktop/<pack>/`, outside the repo).
 - **The user is live on this desktop.** While testing, don't switch their workspace, move their
   pointer, open windows on their screen or restart audio without saying so first. Use
   `grim` screenshots, `qs log`, preview modes and throwaway copies (`HOME=<scratch dir>`).
@@ -116,7 +116,11 @@ Chosen pack in `~/.local/state/desktop-pack` (`none` = plain; no file = `spiderm
 (`corner` 0-3), `Emblem.qml` (`open`), `Hanger.qml`/`Crawler.qml` (pixel art, `pose`, `attachX`),
 plus `sounds/`. Read in QML with `Pack.flag(key)`, `Pack.url(file)`, `Pack.quip(kind)`,
 `Pack.suitColors`; in shell with `Pack.sh [dir|text KEY|quip KIND]`.
-All Spider-Man art and lines in the repo were drawn/written for this repo. Keep it that way:
+Packs: `spiderman`, `flash` (Barry Allen: bolt mascot, streak corners, ring + bolt lock
+emblem that flickers and dims while checking; suits Season 1/4/5, Classic, Reverse-Flash; colour
+keys R D Y W; synthesized sounds under the same file names). Own sound overrides go in
+`~/.local/share/sounds/desktop/<pack>/`.
+All pack art, sounds and lines in the repo were made/written for this repo. Keep it that way:
 no copied artwork or film dialogue.
 
 ## Scripts (`hypr/scripts`, `hypr/UserScripts`), the ones that matter

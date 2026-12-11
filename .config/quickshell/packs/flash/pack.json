@@ -1,0 +1,161 @@
+{
+  "title": "The Flash",
+  "color": "#C8102E",
+  "buttonMascot": true,
+  "workspaceMascot": false,
+  "desktopMascot": false,
+  "corners": true,
+  "lockEmblem": true,
+  "warningTingle": true,
+  "notificationDrop": false,
+  "greeting": "%h, up to speed",
+  "terminal": "Running at full speed, %u",
+  "suit": "season5",
+  "suits": {
+    "season1": {
+      "title": "Season 1",
+      "colors": { "R": "#7A1418", "D": "#4A0A0E", "Y": "#C9A227", "W": "#E8D9B0" }
+    },
+    "season4": {
+      "title": "Season 4",
+      "colors": { "R": "#9E1B22", "D": "#5C0E13", "Y": "#E0B12E", "W": "#EAD8A6" }
+    },
+    "season5": {
+      "title": "Season 5",
+      "colors": { "R": "#C8102E", "D": "#7A0A1C", "Y": "#F2B705", "W": "#F4F4F4" }
+    },
+    "classic": {
+      "title": "Classic comics",
+      "colors": { "R": "#D32F2F", "D": "#8E1B1B", "Y": "#FFD600", "W": "#FFFFFF" }
+    },
+    "reverse": {
+      "title": "Reverse-Flash",
+      "colors": { "R": "#E8B30C", "D": "#8A6A06", "Y": "#C8102E", "W": "#16161A" }
+    }
+  },
+  "quips": {
+    "hover": [
+      "I already checked every workspace. Twice. While you blinked.",
+      "Desktop's clear. I ran a lap to make sure.",
+      "Sorry, was I too fast? I'll slow down. A little.",
+      "Waiting is the hardest part of being fast.",
+      "I've read this wallpaper's pixels. All of them.",
+      "Running late? Impossible. Running early, always.",
+      "My snack budget is honestly a problem.",
+      "Did you know lightning is five times hotter than the sun? Rude.",
+      "I'd make coffee, but I drink it faster than it brews.",
+      "Zero villains on this desktop. I'd know, I looked everywhere.",
+      "Every second feels like a minute for me. Use them well.",
+      "Want me to tidy your downloads? Done. Kidding. Unless?",
+      "Some people walk to work. I just don't.",
+      "Stopping is the tricky part.",
+      "The Speed Force says hi.",
+      "I ran to the kitchen and back. You didn't notice.",
+      "Quiet day. I hate quiet days.",
+      "Everything's fine. I've checked it a thousand times. Literally."
+    ],
+    "cpu": [
+      "Something's running faster than me. Not okay.",
+      "Your CPU is doing laps. Lots of laps.",
+      "That process won't slow down. I know the feeling.",
+      "Your fan sounds like a speedster warming up.",
+      "Something's burning through the CPU like it's on a deadline.",
+      "Too much heat. Even I take cooldowns.",
+      "A process is sprinting with no finish line."
+    ],
+    "ram": [
+      "Memory's almost full. Even I can't run around that.",
+      "RAM's packed. Close something before it trips.",
+      "Too many tabs. I could read them all, you can't.",
+      "Memory's running out faster than my snacks.",
+      "Running low on room. Time to clear the track."
+    ],
+    "service": [
+      "Something in the background tripped mid-run.",
+      "A service fell over. I'd have caught it, I swear.",
+      "Background crash. Worth a quick look.",
+      "One of the runners dropped out. Check on it."
+    ],
+    "focusStart": [
+      "Focus time. I'll keep everything else out of your lane.",
+      "Twenty-five minutes. Slow and steady, for once.",
+      "Notifications off. Head down, run your race.",
+      "Starting the clock. No distractions on this track.",
+      "Okay, you focus. I'll be quiet. Very quiet. Fast-quiet."
+    ],
+    "focusEnd": [
+      "Lap done! Stretch those legs.",
+      "Break time. Even speedsters refuel.",
+      "Nice run. Grab a snack. Grab two.",
+      "Time's up. Look at something that isn't moving.",
+      "Five minutes off. I'd take five seconds, but you do you."
+    ],
+    "tracer": [
+      "Found it!",
+      "There. Took me no time.",
+      "Pointer spotted at top speed.",
+      "Right here!",
+      "Gotcha. Before you blinked."
+    ],
+    "gameStart": [
+      "Speeding over to {game}…",
+      "Loading {game}. I'd make it faster if I could.",
+      "Zoom. Off to {game}.",
+      "{game}, here we come. Quickly.",
+      "Lightning-fast trip to {game}.",
+      "Suit up, {game} is loading.",
+      "Hold on, {game} is catching up."
+    ],
+    "gameEnd": [
+      "Back from {game}. That felt fast.",
+      "Welcome back! How'd {game} go?",
+      "Nice run. Drink some water.",
+      "{game} is done. Shake out those hands.",
+      "And we're back. City's still standing.",
+      "Good session. Time flies. Trust me."
+    ],
+    "controllerOn": [
+      "Controller connected. Ready, set, go.",
+      "Gamepad online. Full speed ahead.",
+      "Controller's here. Let's run."
+    ],
+    "controllerLow": [
+      "Controller's running out of juice.",
+      "Battery low. Even lightning needs a charge.",
+      "Plug it in before the final lap."
+    ],
+    "boss": [
+      "Boss fight. Everything you've got.",
+      "Final lap. Go all out.",
+      "Faster than your last best. Let's go."
+    ],
+    "challenge": [
+      "Quick set. Speed comes from strong legs too.",
+      "Even speedsters train.",
+      "Thirty seconds of work. I'll count. Fast.",
+      "No villains right now. Perfect time for a set.",
+      "Strength first, speed follows."
+    ],
+    "done": [
+      "That's how it's done!",
+      "Faster and stronger than yesterday.",
+      "Nice set. Refuel.",
+      "Personal best energy right there."
+    ],
+    "level_up": [
+      "Level up!",
+      "New speed unlocked!",
+      "You've outrun that one. Harder variation time."
+    ],
+    "protein": [
+      "Protein check! Speedsters burn through fuel.",
+      "Did you eat enough today? Muscles need fuel to run.",
+      "Refuel. Tomorrow's a big run."
+    ],
+    "bedtime": [
+      "Bedtime soon. Even the fastest need sleep.",
+      "Slow down for the night. Muscle grows while you rest.",
+      "Last lap of the day. Get some sleep."
+    ]
+  }
+}
