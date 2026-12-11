@@ -75,6 +75,13 @@ ShellRoot {
         DesktopMascot {}
     }
 
+    // a runner pack (the Flash) does laps around empty workspaces instead
+    Variants {
+        model: Quickshell.screens
+
+        DesktopRunner {}
+    }
+
     // SUPER+ALT+M: web lines to the mouse pointer (qs ipc call tracer fire)
     Tracer {}
 

@@ -70,7 +70,9 @@ New files in already-real dirs (e.g. `~/.config/systemd/user`) need a `stow -t ~
 
 ## Quickshell (`.config/quickshell`)
 
-`shell.qml` instantiates: per-screen `Bar`, `DesktopMascot`, `Tracer`, plus `Osd`, and,
+`shell.qml` instantiates: per-screen `Bar`, `DesktopMascot`, `DesktopRunner` (pack flag
+`desktopRunner`: the hanger figure laps the screen edges on empty workspaces; both share
+`SpeechBubble.qml`), `Tracer`, plus `Osd`, and,
 lazily (`LazyLoader`, built only while open), `Overview`, `ControlCenter`, `NotificationCenter`.
 `lock.qml` runs as a **separate process** (`hypr/scripts/QsLock.sh`), with its own singletons.
 
@@ -110,7 +112,7 @@ QML gotchas met here:
 Chosen pack in `~/.local/state/desktop-pack` (`none` = plain; no file = `spiderman`), suit in
 `~/.local/state/desktop-pack-suit`. Game mode pauses packs via `$XDG_RUNTIME_DIR/desktop-pack-paused`
 (`hypr/scripts/Pack.sh pause|resume`). A pack has `pack.json` (title, colour, feature flags
-`buttonMascot workspaceMascot desktopMascot corners lockEmblem warningTingle notificationDrop`,
+`buttonMascot workspaceMascot desktopMascot desktopRunner corners lockEmblem warningTingle notificationDrop`,
 `hanger`, `crawler`, `suits {name:{title, colors}}`, `greeting`/`terminal` lines with `%u %h`,
 `quips {kind:[lines]}`) and QML drawings: `Mascot.qml` (facing up, `color`), `Corner.qml`
 (`corner` 0-3), `Emblem.qml` (`open`), `Hanger.qml`/`Crawler.qml` (pixel art, `pose`, `attachX`),

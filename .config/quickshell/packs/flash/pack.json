@@ -5,6 +5,7 @@
   "workspaceMascot": true,
   "hanger": "Runner.qml",
   "desktopMascot": false,
+  "desktopRunner": true,
   "corners": true,
   "lockEmblem": true,
   "warningTingle": true,
