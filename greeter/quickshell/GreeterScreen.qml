@@ -7,7 +7,7 @@ import Quickshell.Wayland
 import qs
 
 // One monitor of the login screen: blurred wallpaper, clock, and (on the main
-// monitor) user, password, session and power buttons. Click the user name or
+// monitor) user, password, session and power buttons (sleep, restart, shut down). Click the user name or
 // the session to pick from a list.
 PanelWindow {
     id: win
@@ -259,6 +259,7 @@ PanelWindow {
 
         Repeater {
             model: [
+                { glyph: 0xF0904, label: "Sleep", cmd: ["systemctl", "suspend"] },
                 { glyph: 0xF0709, label: "Restart", cmd: ["systemctl", "reboot"] },
                 { glyph: 0xF0425, label: "Shut down", cmd: ["systemctl", "poweroff"] }
             ]
