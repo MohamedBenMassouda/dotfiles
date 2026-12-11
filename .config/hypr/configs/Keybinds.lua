@@ -9,6 +9,7 @@ local function m(keys) return "SUPER + " .. keys end
 bind("CTRL + ALT + Delete", "Log out", exec(s .. "/Power.sh logout"))
 bind("CTRL + ALT + End", "Shut down", exec(s .. "/Power.sh poweroff"))
 bind("CTRL + ALT + Home", "Restart", exec(s .. "/Power.sh reboot"))
+bind("CTRL + ALT + Insert", "Restart into Windows", exec(s .. "/Power.sh windows"))
 bind("CTRL + ALT + P", "Power menu", exec(lib.UserScripts .. "/PowerMenu.sh"))
 bind("CTRL + ALT + L", "Lock screen", exec(s .. "/LockScreen.sh"))
 

@@ -121,7 +121,8 @@ no copied artwork or film dialogue.
 
 ## Scripts (`hypr/scripts`, `hypr/UserScripts`), the ones that matter
 
-- `Power.sh logout|reboot|poweroff`: hyprshutdown in its own systemd unit (started inside
+- `Power.sh logout|reboot|poweroff|windows`: `windows` (CTRL+ALT+Insert) sets UEFI BootNext to
+  Windows Boot Manager (`system/sudoers.d/reboot-windows`), then restarts. hyprshutdown in its own systemd unit (started inside
   Hyprland it gets killed with it → black screen). Used by keybinds, power menu, updates.
 - `ArchUpdate.py`: Arch news first, `yay -Syu`, then a flyout (restart button for kernel/driver).
 - `GameLauncher.py` (SUPER+CTRL+G) + `GameRun.sh`: Steam, Steam shortcuts, Windows games in
@@ -206,7 +207,8 @@ no copied artwork or film dialogue.
 `sudo greeter/install.sh` (greeter + keyring unlock + sync unit),
 `sudo systemctl enable nvidia-suspend.service nvidia-resume.service nvidia-hibernate.service`
 (without them Hyprland crashes on resume), `sudo cp system/udev/*.rules /etc/udev/rules.d/`,
-`127.0.1.1 archlinux` in `/etc/hosts`, then `sudo bash system/finish-setup.sh` (idempotent):
+`127.0.1.1 archlinux` in `/etc/hosts`,
+`sudo install -m 440 system/sudoers.d/reboot-windows /etc/sudoers.d/`, then `sudo bash system/finish-setup.sh` (idempotent):
 game mode's CPU cap (`tmpfiles.d/`), package cache trim, waybar removal, zram at RAM/2 zstd
 (`zram-generator.conf`; not more: model weights barely compress) plus an 8 GB swap file at
 pri=10 after zram (btrfs subvolume `@swap` on `/swap`, outside Timeshift; fstab backed up to

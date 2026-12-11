@@ -1,0 +1,3 @@
+# Lets Power.sh windows pick Windows for the next boot only, without a password.
+# Install: sudo install -m 440 system/sudoers.d/reboot-windows /etc/sudoers.d/
+%wheel ALL=(root) NOPASSWD: /usr/bin/efibootmgr --bootnext [0-9A-F][0-9A-F][0-9A-F][0-9A-F]
