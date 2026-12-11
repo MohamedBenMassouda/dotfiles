@@ -17,3 +17,7 @@ export XCURSOR_SIZE=24
 export HYPRCURSOR_SIZE=24
 # user-installed tools (uv tool install …, e.g. rep)
 export PATH="$HOME/.local/bin:$PATH"
+# NVIDIA shader cache: the driver's 1 GB default fills up (~/.cache/nvidia) and then it
+# deletes compiled shaders, so games stutter again rebuilding them. 10 GB, never cleaned.
+export __GL_SHADER_DISK_CACHE_SIZE=10737418240
+export __GL_SHADER_DISK_CACHE_SKIP_CLEANUP=1
