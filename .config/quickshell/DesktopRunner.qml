@@ -66,8 +66,23 @@ PanelWindow {
 
     function rand(a, b) { return a + Math.random() * (b - a); }
 
-    // a spot on the floor to stop at, as a distance along the path
+    // a spot to stop at, as a distance along the path: on the floor, or upside
+    // down under one of the bar's islands (never on a wall or under a gap
+    // between islands, where he'd be standing on air)
+    readonly property var islands: Globals.islands[modelData.name] ?? []
     function floorSpot() { return rand(0.1, 0.9) * lw; }
+    function restSpot() {
+        const fits = islands.filter(i => i[1] - i[0] > fw + 16);
+        if (fits.length === 0 || Math.random() < 0.6) return floorSpot();
+        const i = fits[Math.floor(Math.random() * fits.length)];
+        const x = rand(i[0] + fw / 2 + 8, i[1] - fw / 2 - 8);       // his centre
+        return lw + lh + (width - gap - fw / 2 - x);
+    }
+    // signed distance from where he is to spot p going in direction dir
+    function toward(p, dir) {
+        const d = (((p - s) % perimeter) + perimeter) % perimeter;
+        return dir > 0 ? d : d - perimeter;
+    }
 
     // run `dist` px along the path (negative = backwards), then skid
     function dash(dist) {
@@ -79,13 +94,10 @@ PanelWindow {
         running = true;
         run.restart();
     }
-    // whole laps, ending on the floor
+    // whole laps, ending on a rest spot
     function laps(n) {
-        const cur = ((s % perimeter) + perimeter) % perimeter;
         const dir = Math.random() < 0.7 ? 1 : -1;
-        let end = floorSpot() - cur;
-        end = dir > 0 ? (end < 0 ? end + perimeter : end) : (end > 0 ? end - perimeter : end);
-        dash(end + dir * n * perimeter);
+        dash(toward(restSpot(), dir) + dir * n * perimeter);
     }
 
     NumberAnimation {
@@ -119,7 +131,7 @@ PanelWindow {
             if (win.running) return;
             win.bubbleShown = false;
             if (Math.random() < 0.65) win.laps(Math.random() < 0.6 ? 1 : 2);
-            else win.dash(win.floorSpot() - win.s);
+            else win.dash(win.toward(win.restSpot(), Math.random() < 0.5 ? 1 : -1));
         }
     }
     onVisibleChanged: if (visible && !running) { s = floorSpot(); idle.restart(); }
@@ -194,7 +206,11 @@ PanelWindow {
                 win.bubbleShown = true;
                 bubbleHold.restart();
                 // gone before you get there: a dash a third of the way around or more
-                win.dash((Math.random() < 0.5 ? 1 : -1) * win.rand(0.3, 0.6) * win.perimeter);
+                // to a rest spot at least a quarter of the way around
+                const dir = Math.random() < 0.5 ? 1 : -1;
+                let d = 0;
+                for (let i = 0; i < 8 && Math.abs(d) < win.perimeter / 4; i++) d = win.toward(win.restSpot(), dir);
+                win.dash(Math.abs(d) < win.perimeter / 4 ? d + dir * win.perimeter : d);
             }
         }
 
