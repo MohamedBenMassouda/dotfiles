@@ -1,9 +1,9 @@
 gui:
-  nerdFontsVersion: "3"        # file/branch icons (JetBrains Mono Nerd Font)
+  nerdFontsVersion: "3" # file/branch icons (JetBrains Mono Nerd Font)
   showRandomTip: false
   showBottomLine: false
   border: rounded
-  theme:                       # Catppuccin Mocha, like delta/fzf/tmux
+  theme: # Catppuccin Mocha, like delta/fzf/tmux
     activeBorderColor: ["#89b4fa", bold]
     inactiveBorderColor: ["#a6adc8"]
     searchingActiveBorderColor: ["#f9e2af", bold]
