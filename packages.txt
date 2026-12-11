@@ -15,6 +15,8 @@ hyprshutdown
 hyprshot
 polkit-gnome
 gnome-keyring
+thunar              # file manager (01-UserDefaults.conf)
+qt6-tools           # qdbus6 (scripts/PhoneSend.sh)
 
 # Shell: bar, flyouts, notifications, lock screen, overview
 quickshell
@@ -70,10 +72,12 @@ bluez
 bluez-utils
 bluetui
 kdeconnect
+blueman             # answers Bluetooth pairing prompts; bar Bluetooth button
 
 # Terminal
 kitty
 zsh
+starship            # prompt (.zshrc)
 tmux
 fzf
 fd
@@ -93,6 +97,7 @@ libnotify
 python
 pacman-contrib
 stow
+uv                  # installs rep, the training tracker (Training tile, .zshrc)
 
 # ---- optional groups (bootstrap.sh asks) ----
 
@@ -110,6 +115,7 @@ docker
 lazygit
 git-delta           # diffs in git and lazygit (~/.gitconfig [delta], Catppuccin)
 lazydocker
+sesh-bin            # tmux session picker (.tmux.conf)
 mise                # per-project Node/Python/.NET versions (.zshrc)
 atuin               # Ctrl+R history search (.zshrc)
 distrobox
@@ -121,11 +127,33 @@ dust
 python-evdev        # controller on the desktop (scripts/ControllerDesk.py)
 # Windows games from /mnt/Data/Games (game launcher: SUPER+CTRL+G)
 umu-launcher
+steam
+gamescope           # launcher option, auto game mode (UserConfigs/AutoGameMode.lua)
+wine                # .exe files opened from Thunar (~/.wine)
+icoutils            # game icons from .exe files (UserScripts/GameLauncher.py)
 gamemode            # CPU boost + performance power profile while playing (.config/gamemode.ini)
 mangohud
 nvtop               # GPU / video memory per process
 protonplus          # GE-Proton for Steam and umu (chaotic-aur)
 game-devices-udev   # controller rules (8BitDo…) (chaotic-aur)
+
+[media]
+# music players the bar's media panel and login autostart use (Media.qml, Startup_Apps.lua)
+spotifast-bin
+spotify-player
+
+[nvidia]
+# NVIDIA driver (bootstrap.sh only asks when it finds an NVIDIA card);
+# finish-setup.sh adds its suspend services and options (system/modprobe.d)
+nvidia-open
+nvidia-utils
+lib32-nvidia-utils
+libva-nvidia-driver
+
+[dualboot]
+# Restart into Windows (CTRL+ALT+Insert, power menu; scripts/Power.sh). Asked only
+# when Windows is in the boot menu; finish-setup.sh adds its password rule
+efibootmgr
 
 [flatpak]
 # Flathub apps listed in flatpaks.txt

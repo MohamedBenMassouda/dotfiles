@@ -1,11 +1,7 @@
 # Flathub apps, installed by bootstrap.sh. Spotify is autostarted (UserConfigs/Startup_Apps.lua).
 # VulkanLayer.MangoHud: MangoHud inside Flatpak games (Eden), used by GameRun.sh.
 com.heroicgameslauncher.hgl
-com.notesnook.Notesnook
-com.protonvpn.www
 com.spotify.Client
-com.stremio.Stremio
-org.apache.jmeter
 org.godotengine.Godot
 dev.eden_emu.eden
 org.freedesktop.Platform.VulkanLayer.MangoHud//25.08
